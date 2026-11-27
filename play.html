@@ -878,7 +878,7 @@ var RVHeat = (function () {
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
   /* ---------- settings ---------- */
-  var DEF = { sound: true, vib: true, voice: true, voiceName: '', vstyle: 'natural', vs2: true, wake: false, banter: true, autoUpdate: true, theme: 'auto', teamCount: GAME.defP };
+  var DEF = { sound: true, vib: true, voice: true, voiceName: '', vstyle: 'natural', vs2: true, wake: true, banter: true, autoUpdate: true, theme: 'auto', teamCount: GAME.defP };
   var LIM = { teamCount: [GAME.minP, GAME.maxP, 1] };
   var k;
   for (k in GAME.def) DEF[k] = GAME.def[k];
@@ -886,6 +886,8 @@ var RVHeat = (function () {
   function defaults() { var o = {}; for (var k in DEF) o[k] = DEF[k]; return o; }
   var settings = defaults(), se0 = load(K_SET);
   if (se0) for (var key in DEF) { if (se0[key] !== undefined && typeof se0[key] === typeof DEF[key]) settings[key] = se0[key]; }
+  if (se0 && !se0.mig1127) settings.wake = true;   // one-time: screen stays on by default (11/27/2026 family request)
+  settings.mig1127 = true; if (!se0 || !se0.mig1127) store(K_SET, settings);
   if (se0 && se0.vs2 === undefined && settings.vstyle === 'smooth') settings.vstyle = 'natural'; // one-time switch to the new Natural default
   if (['auto', 'light', 'dark'].indexOf(settings.theme) < 0) settings.theme = 'auto';
   settings.teamCount = Math.min(GAME.maxP, Math.max(GAME.minP, settings.teamCount));
